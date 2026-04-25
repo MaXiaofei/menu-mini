@@ -17,6 +17,30 @@
       "style": {
         "navigationBarTitleText": "登录"
       }
+    },
+    {
+      "path": "pages/dish/list",
+      "style": {
+        "navigationBarTitleText": "菜品列表"
+      }
+    },
+    {
+      "path": "pages/dish/detail",
+      "style": {
+        "navigationBarTitleText": "菜品详情"
+      }
+    },
+    {
+      "path": "pages/ingredient/list",
+      "style": {
+        "navigationBarTitleText": "食材列表"
+      }
+    },
+    {
+      "path": "pages/ingredient/detail",
+      "style": {
+        "navigationBarTitleText": "食材详情"
+      }
     }
   ],
   "tabBar": {
