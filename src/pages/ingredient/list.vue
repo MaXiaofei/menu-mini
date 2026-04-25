@@ -9,9 +9,13 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { listIngredients, type Ingredient } from '../../api/ingredient'
+import { useAuthStore } from '../../stores/auth'
+import { ensureMiniAccess } from '../../utils/guard'
 
 const rows = ref<Ingredient[]>([])
+const authStore = useAuthStore()
 
 function goDetail(id: number) {
   uni.navigateTo({ url: `/pages/ingredient/detail?id=${id}` })
@@ -19,6 +23,10 @@ function goDetail(id: number) {
 
 onMounted(async () => {
   rows.value = await listIngredients()
+})
+
+onShow(() => {
+  ensureMiniAccess(authStore.accessToken, authStore.clientScopes)
 })
 </script>
 

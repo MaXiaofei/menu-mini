@@ -10,7 +10,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { useAuthStore } from '../../stores/auth'
+import { ensureMiniAccess } from '../../utils/guard'
 
 const authStore = useAuthStore()
 const accessToken = computed(() => authStore.accessToken)
@@ -22,6 +24,11 @@ function goLogin() {
 
 function logout() {
   authStore.clearSession()
+  goLogin()
 }
+
+onShow(() => {
+  ensureMiniAccess(accessToken.value, authStore.clientScopes)
+})
 </script>
 

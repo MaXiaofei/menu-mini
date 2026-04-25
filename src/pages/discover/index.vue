@@ -6,6 +6,16 @@
 </template>
 
 <script setup lang="ts">
+import { onShow } from '@dcloudio/uni-app'
+import { useAuthStore } from '../../stores/auth'
+import { ensureMiniAccess } from '../../utils/guard'
+
+const authStore = useAuthStore()
+
+onShow(() => {
+  ensureMiniAccess(authStore.accessToken, authStore.clientScopes)
+})
+
 function goDishList() {
   uni.navigateTo({ url: '/pages/dish/list' })
 }

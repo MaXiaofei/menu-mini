@@ -27,6 +27,9 @@ export const useAuthStore = defineStore('auth', {
       this.nickname = ''
       this.clientScopes = []
     },
+    hasClientScope(clientType: string) {
+      return this.clientScopes.includes(clientType)
+    },
   },
 })
 

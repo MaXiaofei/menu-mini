@@ -9,9 +9,13 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { getIngredientDetail, type Ingredient } from '../../api/ingredient'
+import { useAuthStore } from '../../stores/auth'
+import { ensureMiniAccess } from '../../utils/guard'
 
 const detail = ref<Ingredient | null>(null)
+const authStore = useAuthStore()
 
 onMounted(async () => {
   const pages = getCurrentPages()
@@ -20,6 +24,10 @@ onMounted(async () => {
   if (id > 0) {
     detail.value = await getIngredientDetail(id)
   }
+})
+
+onShow(() => {
+  ensureMiniAccess(authStore.accessToken, authStore.clientScopes)
 })
 </script>
 

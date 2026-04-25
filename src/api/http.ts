@@ -6,6 +6,7 @@ export async function request<T>(url: string, options: UniApp.RequestOptions = {
   const authStore = useAuthStore()
   const header: Record<string, string> = {
     ...(options.header as Record<string, string> | undefined),
+    'X-Client-Type': 'mini',
   }
   if (authStore.accessToken) {
     header.Authorization = `Bearer ${authStore.accessToken}`
@@ -16,7 +17,15 @@ export async function request<T>(url: string, options: UniApp.RequestOptions = {
       ...options,
       url: `${DEFAULT_BASE_URL}${url}`,
       header,
-      success: (resp) => resolve(resp.data as T),
+      success: (resp) => {
+        if (resp.statusCode === 401) {
+          authStore.clearSession()
+          uni.navigateTo({ url: '/pages/login/index' })
+          reject(new Error('登录已失效，请重新登录'))
+          return
+        }
+        resolve(resp.data as T)
+      },
       fail: reject,
     })
   })

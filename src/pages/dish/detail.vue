@@ -8,9 +8,13 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { getDishDetail, type Dish } from '../../api/dish'
+import { useAuthStore } from '../../stores/auth'
+import { ensureMiniAccess } from '../../utils/guard'
 
 const detail = ref<Dish | null>(null)
+const authStore = useAuthStore()
 
 onMounted(async () => {
   const pages = getCurrentPages()
@@ -19,6 +23,10 @@ onMounted(async () => {
   if (id > 0) {
     detail.value = await getDishDetail(id)
   }
+})
+
+onShow(() => {
+  ensureMiniAccess(authStore.accessToken, authStore.clientScopes)
 })
 </script>
 
