@@ -1,6 +1,6 @@
 import { useAuthStore } from '../stores/auth'
 
-const DEFAULT_BASE_URL = 'http://localhost:8080'
+const DEFAULT_BASE_URL = 'http://localhost:8080/menu'
 
 export async function request<T>(url: string, options: UniApp.RequestOptions = {}): Promise<T> {
   const authStore = useAuthStore()

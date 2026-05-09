@@ -41,6 +41,36 @@
       "style": {
         "navigationBarTitleText": "食材详情"
       }
+    },
+    {
+      "path": "pages/template/list",
+      "style": {
+        "navigationBarTitleText": "菜单模板"
+      }
+    },
+    {
+      "path": "pages/template/detail",
+      "style": {
+        "navigationBarTitleText": "模板详情"
+      }
+    },
+    {
+      "path": "pages/cook/create",
+      "style": {
+        "navigationBarTitleText": "创建会话"
+      }
+    },
+    {
+      "path": "pages/cook/detail",
+      "style": {
+        "navigationBarTitleText": "会话详情"
+      }
+    },
+    {
+      "path": "pages/cook/mine-sessions",
+      "style": {
+        "navigationBarTitleText": "我的会话"
+      }
     }
   ],
   "tabBar": {
